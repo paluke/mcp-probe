@@ -2004,7 +2004,7 @@ impl DebuggerApp {
                                         "Content[{}]: Text with {} chars: '{}'",
                                         i,
                                         text.len(),
-                                        if text.chars().count() > 200 { text.chars().take(200).collect() } else { text }
+                                        if text.len() > 200 { text.chars().take(200).collect::<String>() } else { text.to_string() }
                                     );
                                 }
                                 mcp_probe_core::messages::tools::ToolResult::Image {
@@ -2167,8 +2167,8 @@ impl DebuggerApp {
                     ToolResult::Text { text } => {
                         if text.is_empty() {
                             format!("[{}] Empty text", i)
-                        } else if text.chars().count() > 100 {
-                            format!("[{}] Text ({} chars): {}...", i, text.chars().count(), text.chars().take(97).collect())
+                        } else if text.len() > 100 {
+                            format!("[{}] Text ({} chars): {}...", i, text.len(), text.chars().take(97).collect::<String>())
                         } else {
                             format!("[{}] Text: {}", i, text)
                         }
@@ -2707,9 +2707,8 @@ impl DebuggerApp {
                         .description
                         .as_ref()
                         .map(|d| {
-                             if d.chars().count() > 80 {
-                                let truncated: String = d.chars().take(77).collect();
-                                format!("{}...", truncated)
+                            if d.len() > 80 {
+                                format!("{}...", d.chars().take(77).collect::<String>())
                             } else {
                                 d.clone()
                             }
@@ -2792,9 +2791,8 @@ impl DebuggerApp {
                         .description
                         .as_ref()
                         .map(|d| {
-                             if d.chars().count() > 80 {
-                                let truncated: String = d.chars().take(77).collect();
-                                format!("{}...", truncated)
+                            if d.len() > 80 {
+                                format!("{}...", d.chars().take(77).collect::<String>())
                             } else {
                                 d.clone()
                             }
@@ -3235,8 +3233,8 @@ impl DebuggerApp {
                         };
 
                         let score_display = format!("{:.0}%", result.score);
-                        let description_preview = if item.description.chars().count() > 120 {
-                            format!("{}...", item.description.chars().take(117).collect())
+                        let description_preview = if item.description.len() > 120 {
+                            format!("{}...", item.description.chars().take(117).collect::<String>())
                         } else {
                             item.description.clone()
                         };
@@ -4265,8 +4263,8 @@ impl DebuggerApp {
                             }
                         }
                         Value::String(s) => {
-                            let preview = if s.chars().count() > 50 {
-                                format!("{}...", s.chars().take(47).collect())
+                            let preview = if s.len() > 50 {
+                                format!("{}...", s.chars().take(47).collect::<String>())
                             } else {
                                 s.clone()
                             };
