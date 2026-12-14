@@ -2605,8 +2605,9 @@ impl DebuggerApp {
                         .description
                         .as_ref()
                         .map(|d| {
-                            if d.len() > 80 {
-                                format!("{}...", &d[..77])
+                            if d.chars().count() > 80 {
+                                let truncated: String = d.chars().take(77).collect();
+                                format!("{}...", truncated)
                             } else {
                                 d.clone()
                             }
